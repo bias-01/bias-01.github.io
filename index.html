@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BIAS — 아이돌 최애 스타일</title>
+  
+  <style>
+    /* 기본 플러그인 등 공통 요소 처리나 초기화는 합쳐진 코드 내부에 숨김 */
+    
+    /* ─── 핵심: 기기별 화면 스위칭 ─── */
+    
+    /* 1. 기본적으로 PC와 모바일 레이아웃을 모두 숨깁니다. */
+    .pc-version, .mobile-version {
+      display: none;
+    }
+
+    /* 2. 화면 가로폭이 1024px 이상인 경우 = PC 버전만 표시 */
+    @media (min-width: 1024px) {
+      .pc-version {
+        display: block !important;
+      }
+      /* PC 전용 폰트 및 바디 스크롤 제어 */
+      html, body { overflow: hidden; height: 100vh; }
+    }
+
+    /* 3. 화면 가로폭이 1023px 이하인 경우 = 모바일 버전만 표시 */
+    @media (max-width: 1023px) {
+      .mobile-version {
+        display: block !important;
+      }
+      html, body { overflow: hidden; height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pc-version">
+    </div>
+
+
+  <div class="mobile-version">
+    </div>
+
+</body>
+</html>
